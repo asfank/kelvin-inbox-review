@@ -1,0 +1,490 @@
+{
+  "mode": "historical_replay_draft_only",
+  "snapshot_at": "2026-12-11T07:00:00+05:30",
+  "policy": {
+    "max_snapshot_age_hours": 24,
+    "auto_send": false,
+    "identity_verified": false
+  },
+  "summary": {
+    "messages": 24,
+    "routes": {
+      "manual": 8,
+      "escalate": 5,
+      "draft_review": 9,
+      "internal": 2
+    },
+    "priorities": {
+      "normal": 17,
+      "high": 5,
+      "urgent": 1,
+      "low": 1
+    },
+    "drafts": 20
+  },
+  "messages": [
+    {
+      "message_id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "ticket_ref": "SR-40112",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40112",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Same-day or overdue visit",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "A scheduled slot is not a live ETA; check dispatch for same-day or past visits.",
+      "next_action": "Verify identity and check dispatch for actual technician status before replying.",
+      "draft": "I'm sorry for the wait. Our last service record lists SR-40112 for 11 December 2026, 10:00–13:00 (India time). We need to check dispatch before confirming when the technician will arrive."
+    },
+    {
+      "message_id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Refund",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "No order, returns or payment data supplied.",
+      "next_action": "Verify the order and refund status in the commerce/payment system before making commitments.",
+      "draft": "I'm sorry you're still waiting for your refund. We need to check your return and payment records before confirming the status or a refund date."
+    },
+    {
+      "message_id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "ticket_ref": "SR-39877",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-39877",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Repeat service complaint",
+      "route": "escalate",
+      "priority": "high",
+      "reason": "Repeat repair failure and/or formal complaint; export cannot resolve it.",
+      "next_action": "Assign to a service lead; check repair history and reopen or arrange follow-up only after verification.",
+      "draft": "I'm sorry the problem has returned despite earlier visits. Your report needs review by our service team. We need to check the previous repairs before confirming the next step."
+    },
+    {
+      "message_id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "ticket_ref": "SR-40130",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40130",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null,
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "Hinglish",
+      "intent": "Awaiting assignment",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match; no technician assignment or appointment in the export.",
+      "next_action": "Verify identity and refresh the ticket; check assignment queue before sending.",
+      "draft": "Namaste! SR-40130 abhi unassigned hai. Technician ki visit date abhi confirm nahi hui hai."
+    },
+    {
+      "message_id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "ticket_ref": "SR-40087",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40087",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Hello! Our last service record shows SR-40087 scheduled for 12 December 2026, 14:00–17:00 (India time). This is the recorded appointment window, not a live technician arrival confirmation."
+    },
+    {
+      "message_id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Supplier invoice",
+      "route": "internal",
+      "priority": "normal",
+      "reason": "Supplier payment request, not customer service.",
+      "next_action": "Route to finance; verify invoice independently. Do not authorize payment or send a customer reply.",
+      "draft": null
+    },
+    {
+      "message_id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "ticket_ref": "SR-40112",
+      "related_message_ids": [
+        "m01"
+      ],
+      "evidence": {
+        "ticket": "SR-40112",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Same-day or overdue visit",
+      "route": "manual",
+      "priority": "high",
+      "reason": "A scheduled slot is not a live ETA; check dispatch for same-day or past visits.",
+      "next_action": "Verify identity and check dispatch for actual technician status before replying.",
+      "draft": "I'm sorry for the wait. Our last service record lists SR-40112 for 11 December 2026, 10:00–13:00 (India time). We need to check dispatch before confirming when the technician will arrive."
+    },
+    {
+      "message_id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "ticket_ref": "SR-40141",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40141",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null,
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Sensitive documents",
+      "route": "escalate",
+      "priority": "high",
+      "reason": "Message contains or mentions sensitive identity material; attachments are unavailable.",
+      "next_action": "Restrict access; verify whether the document is needed and use an approved secure channel. Do not echo it or forward it to a model.",
+      "draft": null
+    },
+    {
+      "message_id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "ticket_ref": "SR-40155",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40155",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Hello! Our last service record shows SR-40155 scheduled for 15 December 2026, 10:00–13:00 (India time). This is the recorded appointment window, not a live technician arrival confirmation."
+    },
+    {
+      "message_id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "ticket_ref": "SR-40102",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40102",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null,
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Awaiting part",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match; status is awaiting part and there is no date.",
+      "next_action": "Verify identity and refresh the record; do not invent a parts ETA.",
+      "draft": "Hello! The last service record for SR-40102 shows that it is awaiting a part. The record does not include a confirmed visit date."
+    },
+    {
+      "message_id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Product safety",
+      "route": "escalate",
+      "priority": "urgent",
+      "reason": "Possible electrical/product hazard; do not give troubleshooting instructions.",
+      "next_action": "Alert the product-safety lead immediately; verify contact and arrange qualified assessment.",
+      "draft": "I'm sorry this happened. Please keep the appliance unplugged and do not use it until it has been assessed by a qualified technician. If there is immediate danger, contact emergency services. Our product-safety team needs to review your report."
+    },
+    {
+      "message_id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "ticket_ref": "SR-40099",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40099",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Hello! Our last service record shows SR-40099 scheduled for 12 December 2026, 10:00–13:00 (India time). This is the recorded appointment window, not a live technician arrival confirmation."
+    },
+    {
+      "message_id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "ticket_ref": "SR-40126",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40126",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Cancellation",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "A cancellation changes service state; this tool cannot change or verify it.",
+      "next_action": "Verify customer identity, cancel in the field-service system if authorized, and confirm the actual result.",
+      "draft": "We've received your request to cancel the service visit. We need to verify the request before confirming whether it has been cancelled."
+    },
+    {
+      "message_id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Ticket clarification",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "Missing, malformed or ambiguous ticket reference; no fuzzy lookup.",
+      "next_action": "Ask for the full service request number; verify identity before sharing details.",
+      "draft": "Could you please confirm your complete service request number, starting with SR-? We need it to check the right request."
+    },
+    {
+      "message_id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "ticket_ref": "SR-40112",
+      "related_message_ids": [
+        "m01",
+        "m07"
+      ],
+      "evidence": {
+        "ticket": "SR-40112",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Repeated follow-up",
+      "route": "escalate",
+      "priority": "high",
+      "reason": "Multiple same-ticket messages or explicit frustration; no live technician location is available.",
+      "next_action": "Review related messages, verify that they belong to the same customer, and contact dispatch before replying.",
+      "draft": "I'm sorry you've had to follow up again. The service team needs to check the current visit status with dispatch before we can confirm an arrival time."
+    },
+    {
+      "message_id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Sales outreach",
+      "route": "internal",
+      "priority": "low",
+      "reason": "Unsolicited business outreach rather than a support request.",
+      "next_action": "Route to the relevant business inbox or close under the team's policy; no customer reply drafted.",
+      "draft": null
+    },
+    {
+      "message_id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "ticket_ref": "SR-40144",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40144",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Hello! Our last service record shows SR-40144 scheduled for 12 December 2026, 14:00–17:00 (India time). This is the recorded appointment window, not a live technician arrival confirmation."
+    },
+    {
+      "message_id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Refund",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "No order, returns or payment data supplied.",
+      "next_action": "Verify the order and refund status in the commerce/payment system before making commitments.",
+      "draft": "I'm sorry you're still waiting for your refund. We need to check your return and payment records before confirming the status or a refund date."
+    },
+    {
+      "message_id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "ticket_ref": "SR-40118",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40118",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Hello! Our last service record shows SR-40118 scheduled for 13 December 2026, 10:00–13:00 (India time). This is the recorded appointment window, not a live technician arrival confirmation."
+    },
+    {
+      "message_id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "ticket_ref": "SR-40093",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40093",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Technician conduct",
+      "route": "escalate",
+      "priority": "high",
+      "reason": "Allegation of misconduct or an unauthorized charge; a closed ticket does not settle it.",
+      "next_action": "Escalate to the service supervisor; verify the requested charge and investigate the report.",
+      "draft": "I'm sorry to hear about your experience. We need to investigate the technician's conduct and the reported charge before confirming our findings. Thank you for bringing this to our attention."
+    },
+    {
+      "message_id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "ticket_ref": "SR-40160",
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "Ticket not found",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "Exact reference is absent from this export; it may exist elsewhere.",
+      "next_action": "Search the live system and verify identity; do not claim the ticket does not exist.",
+      "draft": "We couldn't verify the request in the available service records. Could you please confirm the full service request number so our team can check it?"
+    },
+    {
+      "message_id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "ticket_ref": "SR-40099",
+      "related_message_ids": [
+        "m12"
+      ],
+      "evidence": {
+        "ticket": "SR-40099",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "English",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Hello! Our last service record shows SR-40099 scheduled for 12 December 2026, 10:00–13:00 (India time). This is the recorded appointment window, not a live technician arrival confirmation."
+    },
+    {
+      "message_id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "ticket_ref": null,
+      "related_message_ids": [],
+      "evidence": null,
+      "language": "English",
+      "intent": "New installation",
+      "route": "manual",
+      "priority": "normal",
+      "reason": "Installation booking and policy data were not supplied.",
+      "next_action": "Check product eligibility and the official installation booking process; provide verified instructions.",
+      "draft": null
+    },
+    {
+      "message_id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "ticket_ref": "SR-40133",
+      "related_message_ids": [],
+      "evidence": {
+        "ticket": "SR-40133",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00",
+        "exported_at": "2026-12-11T07:00:00+05:30"
+      },
+      "language": "Hinglish",
+      "intent": "Scheduled service status",
+      "route": "draft_review",
+      "priority": "normal",
+      "reason": "Exact ticket match and a dated future slot in the export.",
+      "next_action": "Verify recipient identity and refresh the ticket; check related messages before approving the draft.",
+      "draft": "Namaste! SR-40133 ke liye hamare service record mein visit 14 December 2026, 14:00–17:00 (India time) ke liye scheduled hai. Yeh technician ki live arrival confirmation nahi hai."
+    }
+  ]
+}
